@@ -115,10 +115,10 @@ alone, and a reload restores the band. Two full flights with the app as the only
 in and out of the autopilot, with no pitch change on disconnect. The A32 Vixxen path and
 the return to the C172 work, with the per-aircraft datum and direction restored. The
 Meza is the tested wheel; other DirectInput analogue wheels are selected under DEVICE
-and AXIS, and reports are welcome. Start with Windows is implemented: it starts with no
-window and no taskbar button, and a second launch brings the window back; the full
-logout/login cycle isn't tested. Other aircraft use the same neutral and limit variables;
-please report differences.
+and AXIS, and reports are welcome. Minimize sends the window to the tray's hidden-icon
+overflow, and Start with Windows begins there with no window and no taskbar button; the
+full logout/login cycle isn't tested. Other aircraft use the same neutral and limit
+variables; please report differences.
 
 ## Privacy
 
