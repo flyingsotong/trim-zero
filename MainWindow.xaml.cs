@@ -67,7 +67,24 @@ public partial class MainWindow : Window
             _vm.Zero();
             handled = true;
         }
+        else if (msg == App.RestoreMessage)
+        {
+            ShowFromBackground();
+            handled = true;
+        }
         return IntPtr.Zero;
+    }
+
+    /// <summary>
+    /// Puts the window back on screen after an auto-start left it hidden. Called on the
+    /// app's own thread from the second-launch message, so the window state stays in step.
+    /// </summary>
+    private void ShowFromBackground()
+    {
+        if (!IsVisible) Show();
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        Activate();
+        try { SetForegroundWindow(new WindowInteropHelper(this).Handle); } catch { }
     }
 
     private static void ApplyWindowChrome(IntPtr hwnd)
@@ -159,4 +176,8 @@ public partial class MainWindow : Window
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool RegisterHotKey(IntPtr hwnd, int id, uint modifiers, uint virtualKey);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetForegroundWindow(IntPtr hwnd);
 }

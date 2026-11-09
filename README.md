@@ -7,8 +7,9 @@ no telemetry, no updater.
 
 [Download the latest release](https://github.com/flyingsotong/trim-zero/releases/latest)  ·  [Source](https://github.com/flyingsotong/trim-zero)  ·  [Tip jar](https://magentadebrief.com/donate/) if it earns its place
 
-> v0.2.2, October 2026: ZERO on the ground only, so an autopilot leg can't overwrite the
-> TAKE OFF mark. Plus a direction fix and a speed cap that keeps the whole wheel useful.
+> v0.2.3, November 2026: starting with Windows no longer leaves a taskbar button. It runs
+> out of sight, ZERO still works from the hotkey, and launching it again brings the window
+> back. All of v0.2.2 is in this build.
 
 ![Trim Zero](docs/og.png)
 
@@ -35,8 +36,9 @@ arc, and a visible drift when the aircraft and the box disagree.
   aircraft; switching back restores them without moving the aircraft.
 - **Autopilot clutch.** The wheel is inert while the autopilot is flying; on disconnect
   the control reseeds but the datum is kept, so the mark does not silently lie.
-- **Start with Windows.** Optional; starts minimized and waits for MSFS. No service, no
-  admin, no tray.
+- **Start with Windows.** Optional; starts out of sight, with no window and no taskbar
+  button, and waits for MSFS. Launch Trim Zero again to bring the window back. No
+  service, no admin, no tray.
 - One 400 x 632 window. No tray, no updater, no telemetry, no network.
 
 ## Screenshots
@@ -105,15 +107,16 @@ readable but a data write is ignored; POSITION is the control.
 
 ## Status
 
-v0.2.2, October 2026. Verified against MSFS 2024 with the Meza in the C172: a ground
+v0.2.3, November 2026. Verified against MSFS 2024 with the Meza in the C172: a ground
 ZERO records the mark, an in-flight ZERO leaves the takeoff datum and the saved count
 alone, and a reload restores the band. Two full flights with the app as the only writer,
 in and out of the autopilot, with no pitch change on disconnect. The A32 Vixxen path and
 the return to the C172 work, with the per-aircraft datum and direction restored. The
 Meza is the tested wheel; other DirectInput analogue wheels are selected under DEVICE
-and AXIS, and reports are welcome. Start with Windows is implemented and the
-minimized/single-instance path is tested; the full logout/login cycle isn't. Other
-aircraft use the same neutral and limit variables; please report differences.
+and AXIS, and reports are welcome. Start with Windows is implemented: it starts with no
+window and no taskbar button, and a second launch brings the window back; the full
+logout/login cycle isn't tested. Other aircraft use the same neutral and limit variables;
+please report differences.
 
 ## Privacy
 

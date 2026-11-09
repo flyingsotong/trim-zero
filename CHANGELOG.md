@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3 - 9 November 2026
+
+- Start with Windows no longer leaves a taskbar button. A minimized window still held a
+  slot in the task bar for the whole session, so the auto-start now hides the window
+  instead: no window on the desktop and no button. It keeps running, keeps talking to the
+  sim and keeps the ZERO hotkey; launching Trim Zero again brings the window back.
+- The single-instance restore finds a hidden window, not only a visible one.
+
 ## 0.2.2 - 27 October 2026
 
 - ZERO records a takeoff datum only on the ground. Pressed in flight it re-datums the
