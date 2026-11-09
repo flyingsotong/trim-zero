@@ -69,17 +69,17 @@ public partial class MainWindow : Window
         }
         else if (msg == App.RestoreMessage)
         {
-            ShowFromBackground();
+            RestoreFromBackground();
             handled = true;
         }
         return IntPtr.Zero;
     }
 
     /// <summary>
-    /// Puts the window back on screen after an auto-start left it hidden. Called on the
-    /// app's own thread from the second-launch message, so the window state stays in step.
+    /// Puts the window back on screen after it was hidden to the tray or hidden by the
+    /// auto-start. Called on the app's own thread, so the window state stays in step.
     /// </summary>
-    private void ShowFromBackground()
+    public void RestoreFromBackground()
     {
         if (!IsVisible) Show();
         if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
@@ -159,7 +159,17 @@ public partial class MainWindow : Window
         }
     }
 
-    private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+    private void Minimize_Click(object sender, RoutedEventArgs e) => HideToTray();
+
+    /// <summary>
+    /// Minimize means "out of the way": the window goes, the tray icon stays. A minimized
+    /// window would keep a taskbar button, which is what the tray is for.
+    /// </summary>
+    private void HideToTray()
+    {
+        WindowState = WindowState.Normal;
+        Hide();
+    }
 
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
 

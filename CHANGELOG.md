@@ -2,10 +2,14 @@
 
 ## 0.2.3 - 9 November 2026
 
+- The window minimizes to the tray. Minimize takes it off the task bar entirely and
+  leaves the app in the notification area's hidden-icon overflow; click the icon to bring
+  the window back, or use Show Trim Zero / Quit in its menu. Closing the window still
+  quits.
 - Start with Windows no longer leaves a taskbar button. A minimized window still held a
   slot in the task bar for the whole session, so the auto-start now hides the window
   instead: no window on the desktop and no button. It keeps running, keeps talking to the
-  sim and keeps the ZERO hotkey; launching Trim Zero again brings the window back.
+  sim and keeps the ZERO hotkey.
 - The single-instance restore finds a hidden window, not only a visible one.
 
 ## 0.2.2 - 27 October 2026

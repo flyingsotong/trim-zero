@@ -37,9 +37,11 @@ arc, and a visible drift when the aircraft and the box disagree.
 - **Autopilot clutch.** The wheel is inert while the autopilot is flying; on disconnect
   the control reseeds but the datum is kept, so the mark does not silently lie.
 - **Start with Windows.** Optional; starts out of sight, with no window and no taskbar
-  button, and waits for MSFS. Launch Trim Zero again to bring the window back. No
-  service, no admin, no tray.
-- One 400 x 632 window. No tray, no updater, no telemetry, no network.
+  button, and waits for MSFS. No service, no admin.
+- **Tray icon.** Minimize takes the window off the task bar and leaves it in the tray's
+  hidden-icon overflow. Click it to bring the window back, or use Show / Quit in its
+  menu. Closing the window still quits.
+- One 400 x 632 window. No updater, no telemetry, no network.
 
 ## Screenshots
 

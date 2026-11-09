@@ -16,6 +16,7 @@ public partial class App : Application
     private const string WindowTitle = "Trim Zero";
 
     private Mutex? _instance;
+    private Services.TrayIcon? _tray;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -32,11 +33,15 @@ public partial class App : Application
         var window = new MainWindow(e.Args.Contains("--demo"), e.Args.Contains("--settings"), e.Args.Contains("--nudge"));
         MainWindow = window;
 
+        // The tray icon is the way back to a hidden window, so it exists for the whole
+        // session and lives in the hidden-icon overflow.
+        _tray = new Services.TrayIcon(window.RestoreFromBackground, window.Close);
+
         // A window shows a taskbar button even when it is minimized, so an auto-start that
         // only minimized still left a slot in the task bar for the whole flight. Hide it
         // instead: no window on the desktop and no button. The single instance is still
-        // running, connected to the sim, with the ZERO hotkey registered; a second launch
-        // asks it to show itself again.
+        // running, connected to the sim, with the ZERO hotkey registered; the tray icon, a
+        // second launch or the Start menu asks it to show itself again.
         if (minimized) window.WindowState = WindowState.Minimized;
         window.Show();
         if (minimized) window.Hide();
@@ -44,6 +49,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _tray?.Dispose();
         _instance?.Dispose();
         base.OnExit(e);
     }

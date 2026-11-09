@@ -4,6 +4,8 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <!-- Only for NotifyIcon: the tray icon lives in the notification area. -->
+    <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>TrimZero</AssemblyName>
@@ -15,7 +17,17 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\trimzero.ico</ApplicationIcon>
     <Description>Analogue trim wheel calibration for Microsoft Flight Simulator</Description>
+    <!-- WFAC010 asks for DPI to move out of app.manifest; that manifest is WPF's, and the
+         app is per-monitor DPI aware on purpose. WinForms is here only for NotifyIcon. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms adds these as global usings, which collide with WPF's Point, Pen,
+         Color and KeyEventArgs. The tray icon file imports them explicitly instead. -->
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Assets\trimzero.ico" />
