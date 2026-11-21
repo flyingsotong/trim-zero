@@ -11,7 +11,7 @@
     <AssemblyName>TrimZero</AssemblyName>
     <RootNamespace>TrimZero</RootNamespace>
     <PlatformTarget>x64</PlatformTarget>
-    <Version>0.2.3</Version>
+    <Version>0.3.0</Version>
     <Company>Alan Soon</Company>
     <Product>Trim Zero</Product>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -42,6 +42,7 @@
 
   <ItemGroup>
     <PackageReference Include="Vortice.DirectInput" Version="3.8.3" />
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
   </ItemGroup>
 
   <ItemGroup>

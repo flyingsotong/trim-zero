@@ -134,6 +134,10 @@ public partial class MainWindow : Window
 
     private void CycleSpeed_Click(object sender, RoutedEventArgs e) => _vm.CycleSpeed();
 
+    private void CycleIndicator_Click(object sender, RoutedEventArgs e) => _vm.CycleIndicatorPort();
+
+    private void CycleIndicatorDim_Click(object sender, RoutedEventArgs e) => _vm.CycleIndicatorBrightness();
+
     private void Feedback_Click(object sender, MouseButtonEventArgs e) =>
         OpenUrl($"mailto:alan@magentadebrief.com?subject={Uri.EscapeDataString($"Trim Zero feedback ({_vm.VersionText})")}");
 

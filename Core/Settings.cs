@@ -19,6 +19,10 @@ public sealed class AppSettings
     public double? WindowTop { get; set; }
     public Dictionary<string, bool> AircraftInvert { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, double> AircraftTakeoff { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    // LED trim bar. Empty port = off. Additive fields: an older settings file just
+    // gets the defaults, so no version bump and no rebuilt bindings.
+    public string IndicatorPort { get; set; } = "";
+    public int IndicatorBrightness { get; set; } = 40;
 }
 
 public static class SettingsStore

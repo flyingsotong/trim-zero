@@ -212,6 +212,24 @@
 
                             <Border Height="1" Background="{StaticResource Stroke}" Margin="0,18,0,0" />
 
+                            <TextBlock Text="INDICATOR" FontSize="8" Foreground="{StaticResource Dim}" Margin="0,16,0,6" />
+                            <Grid>
+                                <TextBlock Text="TRIM BAR" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+                                <Button Style="{StaticResource SmallButton}" HorizontalAlignment="Right" Click="CycleIndicator_Click">
+                                    <TextBlock Text="{Binding IndicatorText}" />
+                                </Button>
+                            </Grid>
+                            <Grid Margin="0,12,0,0">
+                                <TextBlock Text="BRIGHTNESS" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+                                <Button Style="{StaticResource SmallButton}" HorizontalAlignment="Right" Click="CycleIndicatorDim_Click">
+                                    <TextBlock Text="{Binding IndicatorDimText}" />
+                                </Button>
+                            </Grid>
+                            <TextBlock Text="The USB LED bar follows the aircraft's trim, autopilot included. Leave it OFF when no bar is fitted."
+                                       FontSize="9" Foreground="{StaticResource Dim}" TextWrapping="Wrap" Margin="0,8,0,0" />
+
+                            <Border Height="1" Background="{StaticResource Stroke}" Margin="0,18,0,0" />
+
                             <TextBlock Text="WINDOW" FontSize="8" Foreground="{StaticResource Dim}" Margin="0,16,0,6" />
                             <Grid>
                                 <TextBlock Text="ALWAYS ON TOP" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />

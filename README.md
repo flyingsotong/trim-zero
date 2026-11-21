@@ -41,6 +41,9 @@ arc, and a visible drift when the aircraft and the box disagree.
 - **Tray icon.** Minimize takes the window off the task bar and leaves it in the tray's
   hidden-icon overflow. Click it to bring the window back, or use Show / Quit in its
   menu. Closing the window still quits.
+- **Trim bar output (in development).** Settings can drive a DIY 10-segment USB LED bar
+  that shows the aircraft's trim, autopilot included, with an amber takeoff band. The
+  bar hardware is not built yet; the output is off by default.
 - One 400 x 632 window. No updater, no telemetry, no network.
 
 ## Screenshots
@@ -60,6 +63,17 @@ is a Meza.
 
 Not supported: encoder wheels such as the Honeycomb Bravo or Sierra. They send button
 steps, not an axis.
+
+## The trim bar
+
+A vertical 10-LED position indicator in the Ray Allen RP4 spirit, driven by Trim Zero
+over USB serial. Green fill is the aircraft's trim over its full travel; the amber
+segment is the takeoff datum for the loaded aircraft; the end segment turns red at a
+travel limit. When the sim is not running the bar goes dark rather than showing a stale
+guess. Because it reads the aircraft and not the wheel, the autopilot can never make it
+lie. Settings: **INDICATOR** picks the bar's COM port (OFF by default), **BRIGHTNESS**
+dims it for night flying. The build files (firmware, 3D-printed enclosure, wiring) live
+in the trim-indicator project; hardware verification is pending.
 
 ## Install
 

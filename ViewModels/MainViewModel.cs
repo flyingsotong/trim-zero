@@ -29,10 +29,12 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     private readonly string _nudgeLog = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "trimzero-nudge.txt");
     private AppSettings _settings;
     private SimConnectService? _sim;
+    private IndicatorLink? _indicator;
     private string _aircraft = "";
     private bool _demoReady;
     private bool _disposed;
     private int _tick;
+    private string _lastIndicatorStatus = "OFF";
 
     // Backing fields for bindings.
     private double _simPct;
@@ -86,6 +88,12 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
 
     public void Initialize(IntPtr hwnd)
     {
+        // The bar works in demo mode too: that is the bench test before any flight.
+        _indicator = new IndicatorLink();
+        _indicator.PortFound += OnIndicatorPortFound;
+        _indicator.SetBrightness(_settings.IndicatorBrightness);
+        _indicator.Start(_settings.IndicatorPort);
+
         if (_demo)
         {
             _engine.OnWheel(36053);
@@ -111,6 +119,39 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         _engine.ResetWheel();
         Application.Current.Dispatcher.BeginInvoke(new Action(RefreshDevice));
     }
+
+    private void OnIndicatorPortFound(string port)
+    {
+        // The bar re-enumerated onto another COM port. Remember where it answered.
+        _settings.IndicatorPort = port;
+        Save();
+        OnPropertyChanged(nameof(IndicatorText));
+    }
+
+    public void CycleIndicatorPort()
+    {
+        var ports = new List<string> { "" };
+        ports.AddRange(System.IO.Ports.SerialPort.GetPortNames());
+        int idx = ports.FindIndex(p => string.Equals(p, _settings.IndicatorPort, StringComparison.OrdinalIgnoreCase));
+        string next = ports[(idx + 1) % ports.Count];
+        _settings.IndicatorPort = next;
+        _indicator?.SetPort(next);
+        Save();
+        OnPropertyChanged(nameof(IndicatorText));
+    }
+
+    public void CycleIndicatorBrightness()
+    {
+        int b = _settings.IndicatorBrightness;
+        int next = b < 30 ? 40 : b < 60 ? 70 : b < 90 ? 100 : 20;
+        _settings.IndicatorBrightness = next;
+        _indicator?.SetBrightness(next);
+        Save();
+        OnPropertyChanged(nameof(IndicatorDimText));
+    }
+
+    public string IndicatorText => _indicator?.Status ?? "OFF";
+    public string IndicatorDimText => $"{_settings.IndicatorBrightness}%";
 
     private void RefreshDevice()
     {
@@ -224,6 +265,15 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         WheelNowText = snapshot.WheelCounts.ToString("N0");
         IsConnected = snapshot.Connected;
         ApOn = snapshot.Ap;
+
+        // The bar shows the aircraft's trim, autopilot included -- never the ghost.
+        _indicator?.Update(snapshot.SimPct, snapshot.Connected, snapshot.TakeoffPct, snapshot.HasTakeoffDatum);
+        var indStatus = _indicator?.Status ?? "OFF";
+        if (indStatus != _lastIndicatorStatus)
+        {
+            _lastIndicatorStatus = indStatus;
+            OnPropertyChanged(nameof(IndicatorText));
+        }
 
         if (_nudge) RunNudge(snapshot);
 
@@ -414,6 +464,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         _timer.Stop();
         _wheel.Dispose();
         _sim?.Dispose();
+        _indicator?.Dispose();
     }
 
     private static string Shorten(string text, int max) =>
