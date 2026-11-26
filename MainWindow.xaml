@@ -121,10 +121,10 @@
                            Foreground="{StaticResource Dim}" HorizontalAlignment="Center" Margin="0,10,0,0" />
                 <TextBlock Text="{Binding AircraftText}" FontSize="9" Foreground="{StaticResource Muted}"
                            HorizontalAlignment="Center" Margin="0,7,0,0" TextTrimming="CharacterEllipsis" />
-                <TextBlock Text="Send comments, bugs, anything" FontSize="8"
+                <TextBlock Text="Does it work for you? Tell me" FontSize="8"
                            Foreground="{StaticResource Brush.Link}" TextDecorations="Underline"
                            Cursor="Hand" HorizontalAlignment="Center" Margin="0,5,0,0"
-                           MouseLeftButtonUp="Feedback_Click" ToolTip="alan@magentadebrief.com" />
+                           MouseLeftButtonUp="Feedback_Click" ToolTip="magentadebrief.com/feedback" />
             </StackPanel>
 
             <!-- Settings overlay -->

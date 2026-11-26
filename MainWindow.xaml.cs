@@ -118,7 +118,7 @@ public partial class MainWindow : Window
     private void CycleSpeed_Click(object sender, RoutedEventArgs e) => _vm.CycleSpeed();
 
     private void Feedback_Click(object sender, MouseButtonEventArgs e) =>
-        OpenUrl($"mailto:alan@magentadebrief.com?subject={Uri.EscapeDataString($"Trim Zero feedback ({_vm.VersionText})")}");
+        OpenUrl($"https://magentadebrief.com/feedback/?app=trim-zero&v={Uri.EscapeDataString(_vm.VersionText)}");
 
     private void Donate_Click(object sender, MouseButtonEventArgs e) =>
         OpenUrl("https://magentadebrief.com/donate/");
