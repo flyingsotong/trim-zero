@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3 - 26 November 2026
+
+- The feedback link opens the Magenta feedback page with the version filled in, so a report arrives without needing a mail client
+
 ## 0.2.2 - 27 October 2026
 
 - ZERO records a takeoff datum only on the ground. Pressed in flight it re-datums the
