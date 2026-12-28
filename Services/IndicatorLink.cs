@@ -20,6 +20,7 @@ public sealed class IndicatorLink : IDisposable
     private bool _hasDatum;
     private int _brightness = 40;
     private string _port = "";
+    private bool _portChanged;
 
     private SerialPort? _serial;
     private string _linkedPort = "";
@@ -47,7 +48,8 @@ public sealed class IndicatorLink : IDisposable
         lock (_gate)
         {
             _port = port;
-            CloseSerial();
+            _portChanged = true;
+            _status = port == "" ? "OFF" : "SCANNING";
         }
     }
 
@@ -72,17 +74,26 @@ public sealed class IndicatorLink : IDisposable
         while (!_stop)
         {
             string port;
+            bool portChanged;
             double pct, takeoff;
             bool connected, hasDatum;
             int brightness;
             lock (_gate)
             {
                 port = _port;
+                portChanged = _portChanged;
+                _portChanged = false;
                 pct = _pct;
                 connected = _connected;
                 takeoff = _takeoff;
                 hasDatum = _hasDatum;
                 brightness = _brightness;
+            }
+
+            if (portChanged)
+            {
+                CloseSerial();
+                _lastScan = 0;
             }
 
             if (port == "")
@@ -132,7 +143,7 @@ public sealed class IndicatorLink : IDisposable
         var candidates = new List<string>();
         if (preferred != "") candidates.Add(preferred);
         foreach (var p in SerialPort.GetPortNames())
-            if (!candidates.Contains(p)) candidates.Add(p);
+            if (!candidates.Contains(p, StringComparer.OrdinalIgnoreCase)) candidates.Add(p);
 
         foreach (var p in candidates)
         {

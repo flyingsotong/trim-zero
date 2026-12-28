@@ -89,7 +89,7 @@ in the trim-indicator project; hardware verification is pending.
 Each release note carries the SHA256 of its zip. To check a download:
 
 ```powershell
-Get-FileHash .\TrimZero-0.1.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\TrimZero-0.2.2-win-x64.zip -Algorithm SHA256
 ```
 
 Compare it with the hash in the [release notes](https://github.com/flyingsotong/trim-zero/releases/latest).

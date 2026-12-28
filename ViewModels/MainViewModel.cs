@@ -122,10 +122,15 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
 
     private void OnIndicatorPortFound(string port)
     {
-        // The bar re-enumerated onto another COM port. Remember where it answered.
-        _settings.IndicatorPort = port;
-        Save();
-        OnPropertyChanged(nameof(IndicatorText));
+        // Raised on the IndicatorLink thread; marshal to the UI thread so settings
+        // mutation, file writes, and property notifications stay single-threaded.
+        Application.Current?.Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (_disposed) return;
+            _settings.IndicatorPort = port;
+            Save();
+            OnPropertyChanged(nameof(IndicatorText));
+        }));
     }
 
     public void CycleIndicatorPort()

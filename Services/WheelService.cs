@@ -20,6 +20,7 @@ public sealed class WheelService : IDisposable
     private IDirectInputDevice8? _device;
     private Thread? _thread;
     private volatile bool _running;
+    private volatile bool _dropRequested;
     private IntPtr _hwnd;
     private string _preferredProduct = "";
     private string _axisName = "X Axis";
@@ -54,7 +55,7 @@ public sealed class WheelService : IDisposable
             int i = _devices.FindIndex(d => string.Equals(d, DeviceName, StringComparison.OrdinalIgnoreCase));
             _preferredProduct = _devices[(i + 1 + _devices.Count) % _devices.Count];
         }
-        DropDevice();
+        _dropRequested = true;
     }
 
     public void CycleAxis()
@@ -72,6 +73,12 @@ public sealed class WheelService : IDisposable
     {
         while (_running)
         {
+            if (_dropRequested)
+            {
+                _dropRequested = false;
+                DropDevice();
+            }
+
             if (_device is null)
             {
                 if (!TryConnect())

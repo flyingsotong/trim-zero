@@ -3,9 +3,9 @@ using Microsoft.Win32;
 namespace TrimZero.Services;
 
 /// <summary>
-/// Per-user auto-start. The app starts minimized and waits for MSFS; no service, no
-/// admin, no tray. The Run value is rewritten on every launch so moving the folder
-/// keeps it working.
+/// Per-user auto-start. The app starts hidden in the tray and waits for MSFS; no
+/// service and no admin. The Run value is rewritten on every launch so moving the
+/// folder keeps it working.
 /// </summary>
 public static class StartupRegistration
 {

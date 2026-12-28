@@ -241,7 +241,7 @@
                                 <ToggleButton Style="{StaticResource Switch}" IsChecked="{Binding StartWithWindows, Mode=TwoWay}"
                                               HorizontalAlignment="Right" />
                             </Grid>
-                            <TextBlock Text="Starts minimized and waits for MSFS." FontSize="9"
+                            <TextBlock Text="Starts hidden in the tray and waits for MSFS." FontSize="9"
                                        Foreground="{StaticResource Dim}" Margin="0,6,0,0" />
 
                             <Border Height="1" Background="{StaticResource Stroke}" Margin="0,18,0,0" />
