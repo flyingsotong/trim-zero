@@ -184,8 +184,8 @@ public sealed class SimConnectService : IDisposable
             case Definition.State:
                 var state = (TrimState)data.dwData[0];
                 _position = state.Position;
-                double min = state.Neutral - state.DownLimit * Math.PI / 180.0;
-                double max = state.Neutral + state.UpLimit * Math.PI / 180.0;
+                double min = state.Neutral - Math.Abs(state.DownLimit) * Math.PI / 180.0;
+                double max = state.Neutral + Math.Abs(state.UpLimit) * Math.PI / 180.0;
                 if (max - min > 0.01)
                 {
                     _minRad = min;

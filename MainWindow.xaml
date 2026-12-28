@@ -180,7 +180,7 @@
                             <Grid Margin="0,0,0,6">
                                 <TextBlock Text="FULL NOSE DOWN" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="{Binding WheelMinText}" FontSize="11" Foreground="{StaticResource Text}"
+                                    <TextBlock Text="{Binding TravelDownText}" FontSize="11" Foreground="{StaticResource Text}"
                                                VerticalAlignment="Center" Margin="0,0,10,0" />
                                     <Button Style="{StaticResource SmallButton}" Content="SET" Click="SetDown_Click" />
                                 </StackPanel>
@@ -188,7 +188,7 @@
                             <Grid>
                                 <TextBlock Text="FULL NOSE UP" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="{Binding WheelMaxText}" FontSize="11" Foreground="{StaticResource Text}"
+                                    <TextBlock Text="{Binding TravelUpText}" FontSize="11" Foreground="{StaticResource Text}"
                                                VerticalAlignment="Center" Margin="0,0,10,0" />
                                     <Button Style="{StaticResource SmallButton}" Content="SET" Click="SetUp_Click" />
                                 </StackPanel>

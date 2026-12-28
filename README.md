@@ -27,8 +27,9 @@ arc, and a visible drift when the aircraft and the box disagree.
 
 - **Zero.** Records the wheel count at the TAKE OFF mark and the aircraft's trim. It
   writes no trim, so it cannot move the aircraft.
-- **Two gains**, one either side of the mark. The top stop reaches full nose-up and the
-  bottom stop reaches full nose-down, whatever the wheel's geometry.
+- **Two gains**, one either side of the mark. At FAST (1.0) the top stop reaches full
+  nose-up and the bottom stop reaches full nose-down, whatever the wheel's geometry;
+  NORMAL (0.8) and SLOW (0.6) trade a bit of single-sweep range for finer control.
 - **Drift.** Shows when the autopilot or anything else has moved the trim away from the
   mark, and by how much.
 - **Direction switch.** Normal or inverted, one tap, remembered per aircraft.

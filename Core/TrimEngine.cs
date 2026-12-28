@@ -91,6 +91,15 @@ public sealed class TrimEngine
             {
                 _lastCounts = counts;
                 _hasCounts = true;
+                // If the wheel was plugged in after the sim already connected and no
+                // datum exists yet, adopt a soft datum now so fast turns use _predicted.
+                if (_connected && !_hasZero)
+                {
+                    _zeroWheel = counts;
+                    _zeroTrim = _simPct;
+                    _predicted = _simPct;
+                    _hasZero = true;
+                }
                 return;
             }
 
@@ -265,7 +274,11 @@ public sealed class TrimEngine
         double trim = up ? 100.0 - _zeroTrim : _zeroTrim;
         if (physical < 100) return defaultGain * _sensitivity;
 
-        return Math.Max(0.00001, trim / physical) * _sensitivity;
+        // Cap per-side gain so an in-flight ZERO pressed near a physical stop cannot
+        // turn tiny wheel movements into violent pitch spikes.
+        double rawGain = trim / physical;
+        double clamped = Math.Clamp(rawGain, defaultGain * 0.25, defaultGain * 3.0);
+        return Math.Max(0.00001, clamped) * _sensitivity;
     }
 
     public readonly record struct Snapshot(

@@ -386,35 +386,63 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     public void SetTravelDown()
     {
         var counts = _engine.GetSnapshot().WheelCounts;
-        if (counts < _settings.WheelMax - 500)
+        if (!_invert)
         {
-            _settings.WheelMin = counts;
-            WheelMin = counts;
-            _engine.SetTravel(_settings.WheelMin, _settings.WheelMax);
-            TravelHint = "";
-            Save();
+            if (counts < _settings.WheelMax - 500)
+            {
+                _settings.WheelMin = counts;
+                WheelMin = counts;
+                _engine.SetTravel(_settings.WheelMin, _settings.WheelMax);
+                TravelHint = "";
+                Save();
+                return;
+            }
         }
         else
         {
-            TravelHint = "That is the nose-up end. Roll to full nose-down and set again.";
+            if (counts > _settings.WheelMin + 500)
+            {
+                _settings.WheelMax = counts;
+                WheelMax = counts;
+                _engine.SetTravel(_settings.WheelMin, _settings.WheelMax);
+                TravelHint = "";
+                Save();
+                return;
+            }
         }
+
+        TravelHint = "That is the nose-up end. Roll to full nose-down (or flip WHEEL DIRECTION if inverted) and set again.";
     }
 
     public void SetTravelUp()
     {
         var counts = _engine.GetSnapshot().WheelCounts;
-        if (counts > _settings.WheelMin + 500)
+        if (!_invert)
         {
-            _settings.WheelMax = counts;
-            WheelMax = counts;
-            _engine.SetTravel(_settings.WheelMin, _settings.WheelMax);
-            TravelHint = "";
-            Save();
+            if (counts > _settings.WheelMin + 500)
+            {
+                _settings.WheelMax = counts;
+                WheelMax = counts;
+                _engine.SetTravel(_settings.WheelMin, _settings.WheelMax);
+                TravelHint = "";
+                Save();
+                return;
+            }
         }
         else
         {
-            TravelHint = "That is the nose-down end. Roll to full nose-up and set again.";
+            if (counts < _settings.WheelMax - 500)
+            {
+                _settings.WheelMin = counts;
+                WheelMin = counts;
+                _engine.SetTravel(_settings.WheelMin, _settings.WheelMax);
+                TravelHint = "";
+                Save();
+                return;
+            }
         }
+
+        TravelHint = "That is the nose-down end. Roll to full nose-up (or flip WHEEL DIRECTION if inverted) and set again.";
     }
 
     public void SetSpeed(double value)
@@ -518,6 +546,8 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         // so the switch never heard the change and could show one state while the
         // engine ran the other.
         Set(ref _invert, value, nameof(Invert));
+        OnPropertyChanged(nameof(TravelDownText));
+        OnPropertyChanged(nameof(TravelUpText));
         _engine.SetInvert(value);
         if (!remember) return;
 
@@ -569,10 +599,32 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     }
 
     public double Sensitivity { get => _sensitivity; private set => Set(ref _sensitivity, value); }
-    public double WheelMin { get => _wheelMin; private set { if (Set(ref _wheelMin, value)) OnPropertyChanged(nameof(WheelMinText)); } }
-    public double WheelMax { get => _wheelMax; private set { if (Set(ref _wheelMax, value)) OnPropertyChanged(nameof(WheelMaxText)); } }
+    public double WheelMin
+    {
+        get => _wheelMin;
+        private set
+        {
+            if (!Set(ref _wheelMin, value)) return;
+            OnPropertyChanged(nameof(WheelMinText));
+            OnPropertyChanged(nameof(TravelDownText));
+            OnPropertyChanged(nameof(TravelUpText));
+        }
+    }
+    public double WheelMax
+    {
+        get => _wheelMax;
+        private set
+        {
+            if (!Set(ref _wheelMax, value)) return;
+            OnPropertyChanged(nameof(WheelMaxText));
+            OnPropertyChanged(nameof(TravelDownText));
+            OnPropertyChanged(nameof(TravelUpText));
+        }
+    }
     public string WheelMinText => $"{_wheelMin:0}";
     public string WheelMaxText => $"{_wheelMax:0}";
+    public string TravelDownText => _invert ? WheelMaxText : WheelMinText;
+    public string TravelUpText => _invert ? WheelMinText : WheelMaxText;
     public string WheelNowText { get => _wheelNowText; private set => Set(ref _wheelNowText, value); }
     public string TravelHint
     {
