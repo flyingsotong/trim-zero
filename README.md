@@ -5,7 +5,7 @@
 Analogue trim wheel calibration for Microsoft Flight Simulator. Free, Windows 10/11,
 no telemetry, no updater.
 
-[Download the latest release](https://github.com/flyingsotong/trim-zero/releases/latest)  ·  [Source](https://github.com/flyingsotong/trim-zero)  ·  [Tip jar](https://magentadebrief.com/donate/) if it earns its place
+[Download the latest release](https://github.com/flyingsotong/trim-zero/releases/latest)  ·  [Source](https://github.com/flyingsotong/trim-zero)  ·  [Tip jar](https://magentadebrief.com/donate/)
 
 > v0.2.2, October 2026: ZERO on the ground only, so an autopilot leg can't overwrite the
 > TAKE OFF mark. Plus a direction fix and a speed cap that keeps the whole wheel useful.
@@ -118,13 +118,18 @@ aircraft use the same neutral and limit variables; please report differences.
 ## Privacy
 
 No network, no telemetry, no updater. Settings live in
-`%LOCALAPPDATA%\TrimZero\settings.json`. The only outbound action is the feedback link,
-which opens your mail client.
+`%LOCALAPPDATA%\TrimZero\settings.json`. The only outbound action is the feedback and
+tip jar links, which open your browser.
 
-## Support
+## Supporting this
 
-Trim Zero is free, with no telemetry and no upsell. If it saved you a bad flight, you
-can leave something in the tip jar: https://magentadebrief.com/donate/
+I don’t charge for this. If it saved you some time at the sim, you can leave a tip at [magentadebrief.com/donate](https://magentadebrief.com/donate/). It’s one-off, there’s no account, and the tool works the same whether you do or not.
+
+## About
+
+I’m Alan Soon. I’m a recreational pilot and I run [Magenta Debrief](https://magentadebrief.com/about/), where I write about learning to fly in Asia-Pacific and the sim gear I test. I build these tools for my own sim and give them away.
+
+Magenta isn’t a flight school or an aircraft shop, and reviews aren’t sponsored. There are more free tools on the [Magenta tools page](https://magentadebrief.com/tools/).
 
 ## License
 
@@ -132,7 +137,7 @@ MIT. Not affiliated with Meza or Microsoft. Trim Zero is a Magenta Debrief proje
 
 ## Feedback
 
-alan@magentadebrief.com
+If something breaks, or you wish it worked another way, tell me. The [feedback form](https://magentadebrief.com/feedback/?app=trim-zero) comes straight to my inbox. You can also [open an issue](https://github.com/flyingsotong/trim-zero/issues) or email [alan@magentadebrief.com](mailto:alan@magentadebrief.com).
 
 ---
 
@@ -145,5 +150,4 @@ alan@magentadebrief.com
   </a>
 </p>
 
-The Magenta Debrief name and logo are trademarks of Magenta Debrief and are not covered
-by the MIT licence.
+The Magenta Debrief name and logo are trademarks of Magenta Debrief and are not covered by the project’s license.
