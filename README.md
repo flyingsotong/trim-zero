@@ -5,7 +5,7 @@
 Analogue trim wheel calibration for Microsoft Flight Simulator. Free, Windows 10/11,
 no telemetry, no updater.
 
-[Download the latest release](https://github.com/flyingsotong/trim-zero/releases/latest)  ·  [Source](https://github.com/flyingsotong/trim-zero)  ·  [Tip jar](https://magentadebrief.com/donate/)
+[Download the latest release](https://github.com/flyingsotong/trim-zero/releases/latest)  ·  [Flightsim.to](https://flightsim.to/addon/123726/trim-zero)  ·  [Source](https://github.com/flyingsotong/trim-zero)  ·  [Tip jar](https://magentadebrief.com/donate/)
 
 > v0.2.2, October 2026: ZERO on the ground only, so an autopilot leg can't overwrite the
 > TAKE OFF mark. Plus a direction fix and a speed cap that keeps the whole wheel useful.
