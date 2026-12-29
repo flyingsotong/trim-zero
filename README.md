@@ -5,7 +5,7 @@
 Analogue trim wheel calibration for Microsoft Flight Simulator. Free, Windows 10/11,
 no telemetry, no updater.
 
-[Download the latest release](https://github.com/flyingsotong/trim-zero/releases/latest)  ·  [Source](https://github.com/flyingsotong/trim-zero)  ·  [Tip jar](https://magentadebrief.com/donate/) if it earns its place
+[Download the latest release](https://github.com/flyingsotong/trim-zero/releases/latest)  ·  [Flightsim.to](https://flightsim.to/addon/123726/trim-zero)  ·  [Source](https://github.com/flyingsotong/trim-zero)  ·  [Tip jar](https://magentadebrief.com/donate/) if it earns its place
 
 > v0.2.3, November 2026: starting with Windows no longer leaves a taskbar button. It runs
 > out of sight, ZERO still works from the hotkey, and launching it again brings the window
@@ -153,6 +153,14 @@ MIT. Not affiliated with Meza or Microsoft. Trim Zero is a Magenta Debrief proje
 ## Feedback
 
 alan@magentadebrief.com
+
+## More Magenta Debrief Tools
+
+Free, focused MSFS 2024 utilities — no telemetry, no bloat ([magentadebrief.com](https://magentadebrief.com) · [Flightsim.to](https://flightsim.to/profile/magentadebrief)):
+
+- **[Magenta MGX1000](https://github.com/flyingsotong/magenta-mgx1000)** ([Flightsim.to](https://flightsim.to/addon/123729/magenta-mgx1000)) — Universal MSFS bridge for the MOZA MGX1000 panel
+- **[Magenta Add-On Manager](https://github.com/flyingsotong/magenta-addon-manager)** ([Flightsim.to](https://flightsim.to/addon/123728/magenta-add-on-manager)) — Minimal Community folder toggle manager
+- **[Magenta Bridge for Octavi IFR-1](https://github.com/flyingsotong/magenta-bridge-octavi-ifr1)** — Direct HID client for the Octavi IFR-1 panel
 
 ---
 
